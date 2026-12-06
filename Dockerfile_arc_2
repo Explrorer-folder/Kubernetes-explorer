@@ -1,0 +1,4 @@
+FROM opwnjdk
+COPY ./hello.py /app/hello.py
+WORKDIR /app
+CMD python3 hello.py

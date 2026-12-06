@@ -1,0 +1,22 @@
+services:
+  app-web-server:
+    build: .
+    command: python3 server.py
+    volumes:
+      - type: bind
+        source: .
+        target: /app
+    environment:
+      PYTHONDONTWRITEBYTECODE: 1
+    ports:
+      - "8080:80"
+  db:
+    image: mysql:5.7
+    volumes:
+      - ./volumes/mysql/data:/var/lib/mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: super_secret_password
+      MYSQL_DATABASE: my_database
+      MYSQL_USER: dev_user
+      MYSQL_PASSWORD: another_SECRET_PASSWORD

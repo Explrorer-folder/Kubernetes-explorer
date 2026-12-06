@@ -1,0 +1,10 @@
+FROM eclipse-temurin:21-jdk AS build-stage
+COPY ./Hello.java /app/Hello.java
+WORKDIR /app
+RUN javac Hello.java
+
+
+FROM eclipse-temurin:21-jdk
+COPY --from=build-stage /app/Hello.class /app/
+WORKDIR /app
+CMD java Hello
