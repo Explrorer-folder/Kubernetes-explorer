@@ -2,7 +2,7 @@ from reloading import reloading
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-PORT = 80
+PORT = 8080
 
 
 class Handler(BaseHTTPRequestHandler):

@@ -1,5 +1,5 @@
 FROM eclipse-temurin:21-jdk
-COPY ./Hello.java /app/Hello.java
+COPY Hello.java /app/Hello.java
 WORKDIR /app
 RUN javac Hello.java
 CMD java Hello
